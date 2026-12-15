@@ -6,23 +6,23 @@ play project
 ## install dependence
 
 ```bash
-yarn
+pnpm install --frozen-lockfile
 ```
 
 ## build
 
 ```bash
-yarn build(default | dev | prod | watch-dev | watch-prod)
+pnpm build:(default | dev | prod | watch-dev | watch-prod)
 ```
 
 ## run
 
 ```bash
-yarn serve:(dev | prod)
+pnpm serve:(dev | prod)
 ```
 
 ## test
 
 ```bash
-yarn test
+pnpm test
 ```
