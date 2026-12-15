@@ -1,4 +1,3 @@
-const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const StyleLintPlugin = require("stylelint-webpack-plugin");
@@ -10,6 +9,7 @@ module.exports = {
   mode: isProd ? "production" : "development",
   entry: "./src/index.ts",
   output: {
+    clean: true,
     path: path.resolve(__dirname, "./dist"), //打包后的文件存放的地方
     filename: "bundle.js", //打包后输出文件的文件名
   },
@@ -36,12 +36,11 @@ module.exports = {
     new StyleLintPlugin({
       files: ["*.{css,scss,sass,less}"],
     }),
-    new CleanWebpackPlugin(),
     new HtmlWebpackPlugin({
       template: "./src/index.html",
     }),
   ],
-  devtool: isProd ? "cheap-module-source-map" : "cheap-module-eval-source-map",
+  devtool: isProd ? "cheap-module-source-map" : "eval-cheap-module-source-map",
   devServer: {
     host: "localhost", // 主机名
     port: 8081, //端口
